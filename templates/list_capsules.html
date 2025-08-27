@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Capsules</h2>
+
+{% if capsules %}
+    <ul>
+        {% for id, title, creation_date, open_date, locked, sentiment, icon, color in capsules %}
+            <li style="margin-bottom: 10px;">
+                <strong>{{ title }}</strong> 
+                (Created on {{ creation_date }}, Opens on {{ open_date }})
+
+                {% if sentiment %}
+                    <span style="margin-left: 10px; color: {{ color }}">
+                        {{ icon }} <small>{{ sentiment|capitalize }}</small>
+                    </span>
+                {% endif %}
+
+                {% if locked %}
+                    <span style="margin-left: 10px;">🔒 Locked</span>
+                {% else %}
+                    <span style="margin-left: 10px;">✅ Unlocked</span>
+                {% endif %}
+
+                <a href="{{ url_for('view_capsule', capsule_id=id) }}" class="btn" style="margin-left: 10px;">🔍 Open</a>
+            </li>
+        {% endfor %}
+    </ul>
+{% else %}
+    <p>No capsules created yet. Start by creating one!</p>
+{% endif %}
+{% endblock %}

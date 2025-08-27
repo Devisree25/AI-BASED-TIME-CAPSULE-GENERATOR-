@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Time Capsule Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Time Capsule Generator</h1>
+    </header>
+    
+    <nav>
+        <div class="button-container">
+            <a href="{{ url_for('create_capsule') }}" class="btn btn-primary">Create a Time Capsule</a>
+            <a href="{{ url_for('list_capsules') }}" class="btn btn-secondary">View All Created Capsules</a>
+        </div>
+    </nav>
+
+    <main>
+        <section>
+            <h2>What is a Time Capsule?</h2>
+            <p>A time capsule is a container or a collection of items that are meant to be preserved for a future generation to discover. Often, people create time capsules with the intention of capturing a snapshot of their current life or era, so that future generations can understand the past.</p>
+
+            <p>Time capsules can contain various objects like letters, photographs, newspapers, or other items that hold cultural or personal significance. These capsules are typically sealed and buried, with the hope that they will be opened at a future date — often years or even centuries later.</p>
+
+            <p>In the digital age, a "time capsule" can also refer to virtual collections of memories, such as photos, videos, or documents, which can be created and saved for future retrieval. The "Time Capsule Generator" you are using here is designed to let you create and store your own digital time capsule, whether for personal use or as a shared experience with others.</p>
+
+            <p>Create a time capsule today to leave a lasting memory for the future!</p>
+        </section>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

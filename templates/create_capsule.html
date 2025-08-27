@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Create a Time Capsule</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <label for="title">Title:</label><br>
+    <input type="text" name="title" id="title" required><br><br>
+
+    <label for="open_date">Open Date:</label><br>
+    <input type="date" name="open_date" id="open_date" required><br><br>
+
+    <label for="password">Password (Optional):</label><br>
+    <input type="password" name="password" id="password"><br><br>
+
+    <label for="text_content">Write a Letter to Your Future Self:</label><br>
+    <textarea name="text_content" id="text_content" rows="5" placeholder="Share your thoughts, dreams, or advice to future you..."></textarea><br><br>
+
+    <label for="files">Attach Files (Images, Videos, Audio, Documents):</label><br>
+    <input type="file" name="files" id="files" multiple><br><br>
+
+    <button type="submit">📦 Create Capsule</button>
+</form>
+{% endblock %}

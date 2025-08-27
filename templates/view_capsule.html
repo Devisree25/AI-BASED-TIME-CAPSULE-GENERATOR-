@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ title }}</h2>
+<p><strong>Created on:</strong> {{ creation_date }}</p>
+<p><strong>Open date:</strong> {{ open_date }}</p>
+
+{% if locked %}
+    <p>This capsule is locked. Please enter the password to unlock it:</p>
+    <form method="POST">
+        <label>Password:</label>
+        <input type="password" name="password" required>
+        <button type="submit">Unlock</button>
+    </form>
+{% else %}
+
+    {% if sentiment %}
+        <div style="padding: 10px; background-color: {{ color }}20; border-left: 6px solid {{ color }}; margin-bottom: 15px;">
+            <strong>Emotional Tone:</strong> <span style="font-size: 1.5rem;">{{ icon }}</span> {{ sentiment|capitalize }}
+        </div>
+    {% endif %}
+
+    <h3>Capsule Contents:</h3>
+    {% for content_type, content in contents %}
+        {% if content_type == 'text' %}
+            <p>Text content is: {{ content }}</p>
+        {% elif content_type == 'file' %}
+            {% set file_name = content.split('/')[-1] | replace('\\', '/') | replace('uploads/', '') %}
+            <p><strong>File Name:</strong> {{ file_name }}</p>
+            <a href="{{ url_for('static', filename='/' + content.split('/')[-1] | replace('\\', '/')) }}" target="_blank">
+                View File
+            </a>
+        {% endif %}
+    {% endfor %}
+{% endif %}
+{% endblock %}
